@@ -46,6 +46,25 @@
       "homepage": "https://github.com/zmarkoni/plugins",
       "repository": "https://github.com/zmarkoni/plugins",
       "license": "MIT"
+    },
+    {
+      "name": "prompt-writer",
+      "displayName": "Prompt Writer",
+      "source": "./plugins/prompt-writer",
+      "description": "Writes a new prompt, or rewrites a rough draft into a professional one, following Anthropic's official Claude prompting best practices and its Claude 5 model notes.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "skills",
+        "prompting",
+        "prompt-engineering"
+      ],
+      "author": {
+        "name": "Zoran Markovic"
+      },
+      "homepage": "https://github.com/zmarkoni/plugins",
+      "repository": "https://github.com/zmarkoni/plugins",
+      "license": "MIT"
     }
   ]
 }
