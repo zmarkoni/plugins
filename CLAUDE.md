@@ -22,7 +22,7 @@ claude --plugin-dir ./plugins/<plugin-name> -p "/<plugin-name>:<skill-name> <tes
 **A plugin whose files changed carries a new `version` in its `plugin.json`, and its catalog entry in
 `marketplace.json` carries the same one.** An installed copy does not update until the version moves.
 
-Neither plugin has a test runner. `plugins/<plugin-name>/evals/evals.json` (where present) holds scripted
+No plugin here has a test runner. `plugins/<plugin-name>/evals/evals.json` (where present) holds scripted
 scenarios — the spec to check a skill's behaviour against when editing it.
 
 ## The no-hallucinations hook/skill pattern
@@ -35,6 +35,8 @@ the skill file only, never the hook's injected text.
 
 ## Known gotchas
 
+- **A plugin name cannot start with `claude-` or `anthropic-`**; the validator reserves those prefixes. Skill
+  names are not affected, so the `prompt-writer` plugin holds the `claude-prompt-writer` skill.
 - **Changing `marketplace.json`'s `name` breaks every existing `@<old-name>` install**; there is no
   migration for a marketplace name.
 - **The key in `extraKnownMarketplaces`, the part after `@` in `enabledPlugins`, and `marketplace.json`'s

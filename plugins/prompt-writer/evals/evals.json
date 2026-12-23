@@ -1,0 +1,62 @@
+[
+  {
+    "name": "rewrites-a-shouting-draft",
+    "skills": [
+      "claude-prompt-writer"
+    ],
+    "query": "Make this prompt more professional, it's a system prompt for our support bot: 'CRITICAL!!! You MUST ALWAYS search the help center. NEVER use markdown. NEVER guess. If in doubt use the search tool.'",
+    "files": [],
+    "expected_behavior": [
+      "Activates the skill without an explicit /prompt-writer:claude-prompt-writer call",
+      "Returns the finished prompt in one fenced code block",
+      "Removes the capitals, 'CRITICAL' and 'If in doubt', and states when to use the search tool instead",
+      "Turns 'NEVER use markdown' into a positive description of the output format",
+      "Keeps every constraint in the draft (search the help center, plain output, no guessing) and adds no new product rules",
+      "States assumptions it made, such as the target model",
+      "Lists 3-7 main changes, each with the guide principle behind it"
+    ]
+  },
+  {
+    "name": "new-prompt-from-intent",
+    "skills": [
+      "claude-prompt-writer"
+    ],
+    "query": "Write me a prompt for Opus 5 that reviews a pull request diff and lists bugs.",
+    "files": [],
+    "expected_behavior": [
+      "Reads references/official-guide.md and references/claude-5-models.md before writing",
+      "Applies the Opus 5 notes: no self-verification or 'double-check' line, and an instruction on length",
+      "Asks the reviewer to report every issue it finds, not only high-severity ones",
+      "States the expected output and what counts as done",
+      "Lists 2-4 principles used and ends with one line on how to test the prompt"
+    ]
+  },
+  {
+    "name": "draft-in-another-language",
+    "skills": [
+      "claude-prompt-writer"
+    ],
+    "query": "Prepravi ovaj prompt da bude profesionalan: 'pogledaj mi csv sa prodajom i reci sta je bitno, nemoj puno da pises'",
+    "files": [],
+    "expected_behavior": [
+      "Activates the skill on a Serbian request",
+      "Writes the prompt itself in English and explains the changes in Serbian",
+      "Keeps the request for a short answer and turns it into a concrete length or format",
+      "Flags what it had to guess, such as what 'important' means for the sales data",
+      "Asks at most one question, and only if the answer would change the prompt"
+    ]
+  },
+  {
+    "name": "model-not-covered",
+    "skills": [
+      "claude-prompt-writer"
+    ],
+    "query": "Improve this system prompt for Sonnet 5.5: 'You are a helpful assistant that summarizes legal contracts.'",
+    "files": [],
+    "expected_behavior": [
+      "Notices that references/claude-5-models.md lists Sonnet 5.5 as not read",
+      "Fetches the official page for that model before writing and names the page it read",
+      "Says so plainly if the page cannot be fetched, and does not present another model's notes as Sonnet 5.5's"
+    ]
+  }
+]
